@@ -1,0 +1,101 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: read the code, publish to Pages. Nothing else.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. A newer push waits for the running one instead of cancelling it half way.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+      VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+      VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+      VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+      VITE_FIREBASE_APPCHECK_SITE_KEY: ${{ secrets.VITE_FIREBASE_APPCHECK_SITE_KEY }}
+      # The site lives at /<repository-name>/. For a custom domain, create a repository
+      # variable called VITE_BASE with the value / (see docs/DEPLOYMENT.md).
+      VITE_BASE: ${{ vars.VITE_BASE != '' && vars.VITE_BASE || format('/{0}/', github.event.repository.name) }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v6
+
+      - name: Check that the Firebase secrets exist
+        run: |
+          missing=0
+          for name in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_APP_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error title=Missing GitHub secret::The secret $name is empty or missing. Add it under Settings > Secrets and variables > Actions > New repository secret. Full steps: docs/FIREBASE_SETUP.md, step 8."
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then exit 1; fi
+          echo "All required Firebase secrets are present."
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build and check the site
+        run: npm run build
+
+      # Informational only. A low score or a hiccup here never blocks a deployment.
+      - name: Lighthouse report (mobile, informational)
+        continue-on-error: true
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          PREVIEW_PID=$!
+          sleep 5
+          npx --yes lighthouse "http://localhost:4173${VITE_BASE}" \
+            --chrome-flags="--headless=new --no-sandbox" --quiet \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output-path=lighthouse.json
+          node -e "
+            const r = require('./lighthouse.json');
+            const rows = Object.values(r.categories).map(c => '| ' + c.title + ' | ' + Math.round(c.score * 100) + ' |');
+            const out = ['### Lighthouse (mobile, informational)', '', '| Category | Score |', '|---|---|', ...rows].join('\n');
+            require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, out + '\n');
+          "
+          kill "$PREVIEW_PID" || true
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

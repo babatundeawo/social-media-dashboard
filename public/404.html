@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found - Pulse</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #f6f7fb; color: #12142a; text-align: center;
+      }
+      @media (prefers-color-scheme: dark) { body { background: #0c0e1d; color: #eceefb; } }
+      h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); margin: 0 0 8px; letter-spacing: -0.02em; }
+      p { margin: 0 0 24px; color: #4a4f6a; }
+      @media (prefers-color-scheme: dark) { p { color: #b4b9d6; } }
+      a { display: inline-block; padding: 12px 22px; border-radius: 12px; background: #4f46e5; color: #fff; font-weight: 600; text-decoration: none; min-height: 44px; box-sizing: border-box; }
+      a:focus-visible { outline: 3px solid #8b8bff; outline-offset: 3px; }
+      svg { width: 96px; height: 36px; color: #4f46e5; margin-bottom: 16px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h14l5-9 8 18 6-12 4 3h23" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>This page flat-lined</h1>
+      <p>We could not find what you were looking for.</p>
+      <a id="home" href="./">Back to Pulse</a>
+    </main>
+    <script>
+      // Works on project sites (/repo/) and custom domains: go to the first path segment's root.
+      (function () {
+        var parts = location.pathname.split('/').filter(Boolean);
+        var isProjectSite = location.hostname.endsWith('.github.io') && parts.length > 0;
+        document.getElementById('home').href = isProjectSite ? '/' + parts[0] + '/' : '/';
+      })();
+    </script>
+  </body>
+</html>

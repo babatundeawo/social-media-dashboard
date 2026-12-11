@@ -1,0 +1,41 @@
+{
+  "name": "social-media-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pulse: an installable social media analytics dashboard built with React, Vite, Recharts and Firebase.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/check-dist.mjs",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "firebase": "^13.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3",
+    "workbox-window": "^7.4.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-build": "^7.4.1"
+  }
+}

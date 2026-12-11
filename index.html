@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--CSP-->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Pulse - Social Media Dashboard</title>
+    <meta
+      name="description"
+      content="Pulse is a free, installable social media analytics dashboard. Track followers, likes, comments and engagement, view charts and export reports."
+    />
+    <link rel="canonical" href="https://babatundeawo.github.io/social-media-dashboard/" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0e1d" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="48x48" />
+    <link rel="icon" href="%BASE_URL%icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pulse" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pulse" />
+    <meta property="og:title" content="Pulse - Social Media Dashboard" />
+    <meta
+      property="og:description"
+      content="Followers, likes, comments and engagement in one calm, installable dashboard."
+    />
+    <meta property="og:url" content="https://babatundeawo.github.io/social-media-dashboard/" />
+    <meta property="og:image" content="https://babatundeawo.github.io/social-media-dashboard/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pulse social media dashboard with a heartbeat line and summary cards" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Pulse",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "A social media analytics dashboard with charts, reports and goal tracking.",
+        "url": "https://babatundeawo.github.io/social-media-dashboard/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; background: #f6f7fb; color: #12142a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      :root[data-theme="dark"] body { background: #0c0e1d; color: #eceefb; }
+      .boot { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 12px; font-size: 0.85rem; opacity: 0.85; }
+      .boot svg { color: #4f46e5; }
+      :root[data-theme="dark"] .boot svg { color: #8b8bff; }
+    </style>
+    <!-- Applies the saved or system theme before first paint so there is no flash. -->
+    <script src="%BASE_URL%theme-init.js"></script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" role="status" aria-live="polite">
+        <svg viewBox="0 0 64 24" width="64" height="24" aria-hidden="true">
+          <path class="boot-line" d="M2 12h14l5-9 8 18 6-12 4 3h23" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Loading Pulse</span>
+      </div>
+      <noscript>Pulse needs JavaScript to show your dashboard.</noscript>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
